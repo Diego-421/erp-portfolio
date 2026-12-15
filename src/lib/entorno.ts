@@ -21,7 +21,7 @@ export function validarEntorno(env: Entorno) {
 
   if (!env.DATABASE_URL) {
     if (produccion) errores.push("Falta DATABASE_URL.");
-    else avisos.push("Falta DATABASE_URL: se usa la base local por defecto.");
+    else avisos.push("Falta DATABASE_URL: la aplicación no podrá conectarse a la base de datos.");
   }
 
   if (produccion && env.MOSTRAR_CUENTAS_DEMO === "true") {

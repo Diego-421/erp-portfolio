@@ -1,4 +1,3 @@
-
 Sistema de gestión empresarial para pequeños negocios: clientes, inventario, pedidos, facturación interna y
 finanzas, con roles, auditoría y un panel de análisis.
 
@@ -44,7 +43,15 @@ finanzas, con roles, auditoría y un panel de análisis.
 
 <img src="docs/capturas/movil.png" alt="Vista móvil" width="220" />
 
-## Tecnologías
 
-Next.js (App Router) · TypeScript · Tailwind CSS 4 · Prisma · Recharts · Vitest · Playwright
+##tecnologías
+Next.js (App Router) · TypeScript · Tailwind CSS 4 · Prisma · PostgreSQL · Recharts · Vitest · Playwright
 
+## Ejecutarlo en tu computador
+
+Necesitas Node 22 y Docker Desktop (para la base de datos PostgreSQL).
+
+```bash
+npm install
+copy .env.example .env     # en Mac o Linux: cp .env.example .env
+npm run db:up              # levanta PostgreSQL con Docker

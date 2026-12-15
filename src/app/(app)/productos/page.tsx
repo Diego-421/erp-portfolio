@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
@@ -20,7 +21,7 @@ export default async function ProductosPage({
   const esAdmin = usuario.rol === "ADMIN";
   const q = leerBusqueda(sp.q);
 
-  const where = q ? { OR: [{ nombre: { contains: q } }, { sku: { contains: q } }] } : {};
+  const where = q ? { OR: [{ nombre: contiene(q) }, { sku: contiene(q) }] } : {};
 
   const total = await prisma.producto.count({ where });
   const { pagina, totalPaginas, skip, take } = datosPagina(total, sp.page);

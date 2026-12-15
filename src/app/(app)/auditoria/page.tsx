@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth";
@@ -38,7 +39,7 @@ export default async function AuditoriaPage({
 
   const where = {
     ...(entidad ? { entidad } : {}),
-    ...(q ? { OR: [{ usuarioNombre: { contains: q } }, { detalle: { contains: q } }] } : {}),
+    ...(q ? { OR: [{ usuarioNombre: contiene(q) }, { detalle: contiene(q) }] } : {}),
   };
 
   const total = await prisma.auditoria.count({ where });

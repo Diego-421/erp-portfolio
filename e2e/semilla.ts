@@ -1,9 +1,7 @@
 import bcrypt from "bcryptjs";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { PrismaClient } from "../src/generated/prisma/client";
+import { crearPrisma } from "../src/lib/crear-prisma";
 
-const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? "file:./prisma/test.db" });
-const prisma = new PrismaClient({ adapter });
+const prisma = crearPrisma();
 
 async function main() {
   // Se vacía todo (los hijos primero) para partir siempre del mismo estado

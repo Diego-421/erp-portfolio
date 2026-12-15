@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { describe, expect, it } from "vitest";
 import { construirWhere, leerFiltros, paramsActivos } from "./filtrosPedidos";
 
@@ -63,8 +64,8 @@ describe("construirWhere", () => {
   it("busca por nombre de cliente o de producto", () => {
     const where = construirWhere(leerFiltros({ q: "Café" }));
     expect(where.OR).toEqual([
-      { cliente: { nombre: { contains: "Café" } } },
-      { items: { some: { producto: { nombre: { contains: "Café" } } } } },
+      { cliente: { nombre: contiene("Café") } },
+      { items: { some: { producto: { nombre: contiene("Café") } } } },
     ]);
   });
 

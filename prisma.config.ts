@@ -5,9 +5,10 @@ export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
-    seed: "tsx prisma/seed.ts",
+    seed: "tsx prisma/demo.ts",
   },
   datasource: {
-    url: process.env.DATABASE_URL ?? "file:./prisma/dev.db",
+    // El valor de respaldo coincide con docker-compose.yml, para que `prisma generate` funcione sin .env
+    url: process.env.DATABASE_URL ?? "postgresql://erp:erp@localhost:5432/erp",
   },
 });

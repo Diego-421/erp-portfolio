@@ -4,7 +4,7 @@ const PUERTO = 3100;
 
 // Todo apunta a una base de datos de pruebas y a una carpeta de compilación propia
 const entorno = {
-  DATABASE_URL: "file:./prisma/test.db",
+  DATABASE_URL: "postgresql://erp:erp@localhost:5432/erp_test",
   SESSION_SECRET: "clave-de-pruebas-e2e-de-al-menos-32-caracteres-xyz",
   MOSTRAR_CUENTAS_DEMO: "false",
   NEXT_DIST_DIR: ".next-e2e",

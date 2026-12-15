@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { usuarioActual } from "@/lib/auth";
@@ -19,12 +20,12 @@ export async function GET(request: NextRequest) {
 
   const [clientes, productos, pedidos] = await Promise.all([
     prisma.cliente.findMany({
-      where: { OR: [{ nombre: { contains: q } }, { email: { contains: q } }, { empresa: { contains: q } }] },
+      where: { OR: [{ nombre: contiene(q) }, { email: contiene(q) }, { empresa: contiene(q) }] },
       orderBy: { nombre: "asc" },
       take: 5,
     }),
     prisma.producto.findMany({
-      where: { OR: [{ nombre: { contains: q } }, { sku: { contains: q } }] },
+      where: { OR: [{ nombre: contiene(q) }, { sku: contiene(q) }] },
       orderBy: { nombre: "asc" },
       take: 5,
     }),

@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { aTexto, leerFecha, rangoDeFechas } from "./fechas";
 import { CATEGORIAS_GASTO } from "./finanzas";
 import { leerBusqueda } from "./paginacion";
@@ -31,7 +32,7 @@ export function whereGasto(f: FiltrosGasto) {
   return {
     ...(f.categoria ? { categoria: f.categoria } : {}),
     ...(fecha ? { fecha } : {}),
-    ...(f.q ? { OR: [{ concepto: { contains: f.q } }, { proveedor: { contains: f.q } }] } : {}),
+    ...(f.q ? { OR: [{ concepto: contiene(f.q) }, { proveedor: contiene(f.q) }] } : {}),
   };
 }
 
@@ -67,7 +68,7 @@ export function whereFactura(f: FiltrosFactura) {
     ...(f.q
       ? {
           OR: [
-            { clienteNombre: { contains: f.q } },
+            { clienteNombre: contiene(f.q) },
             ...(Number.isInteger(numero) && numero > 0 ? [{ numero }] : []),
           ],
         }

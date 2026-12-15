@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { describe, expect, it } from "vitest";
 import {
   leerFiltrosFactura,
@@ -26,7 +27,7 @@ describe("filtros de gastos", () => {
 
   it("busca por concepto o proveedor", () => {
     const where = whereGasto(leerFiltrosGasto({ q: "luz" }));
-    expect(where.OR).toEqual([{ concepto: { contains: "luz" } }, { proveedor: { contains: "luz" } }]);
+    expect(where.OR).toEqual([{ concepto: contiene("luz") }, { proveedor: contiene("luz") }]);
   });
 
   it("devuelve solo los filtros activos para armar enlaces", () => {
@@ -42,12 +43,12 @@ describe("filtros de facturas", () => {
   it("busca por número (con o sin prefijo) y por nombre de cliente", () => {
     const where = whereFactura(leerFiltrosFactura({ q: "F-000012" }));
     expect(where.OR).toContainEqual({ numero: 12 });
-    expect(where.OR).toContainEqual({ clienteNombre: { contains: "F-000012" } });
+    expect(where.OR).toContainEqual({ clienteNombre: contiene("F-000012") });
   });
 
   it("un texto sin cifras solo busca por cliente", () => {
     const where = whereFactura(leerFiltrosFactura({ q: "Laura" }));
-    expect(where.OR).toEqual([{ clienteNombre: { contains: "Laura" } }]);
+    expect(where.OR).toEqual([{ clienteNombre: contiene("Laura") }]);
   });
 
   it("filtra por estado válido e ignora uno inventado", () => {

@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { ESTADOS } from "@/lib/pedidos";
 import { leerBusqueda } from "@/lib/paginacion";
 import { aTexto, leerFecha } from "@/lib/fechas";
@@ -54,8 +55,8 @@ export function construirWhere(f: FiltrosPedidos) {
     ...(f.q
       ? {
           OR: [
-            { cliente: { nombre: { contains: f.q } } },
-            { items: { some: { producto: { nombre: { contains: f.q } } } } },
+            { cliente: { nombre: contiene(f.q) } },
+            { items: { some: { producto: { nombre: contiene(f.q) } } } },
             ...(Number.isInteger(numero) && numero > 0 ? [{ id: numero }] : []),
           ],
         }

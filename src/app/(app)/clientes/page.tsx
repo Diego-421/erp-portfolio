@@ -1,3 +1,4 @@
+import { contiene } from "@/lib/busqueda";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { datosPagina, leerBusqueda, TAM_PAGINA } from "@/lib/paginacion";
@@ -22,9 +23,9 @@ export default async function ClientesPage({
   const where = q
     ? {
         OR: [
-          { nombre: { contains: q } },
-          { email: { contains: q } },
-          { empresa: { contains: q } },
+          { nombre: contiene(q) },
+          { email: contiene(q) },
+          { empresa: contiene(q) },
         ],
       }
     : {};
