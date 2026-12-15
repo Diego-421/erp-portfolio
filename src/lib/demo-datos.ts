@@ -45,10 +45,13 @@ export async function reiniciarDemo(db: PrismaClient) {
   });
 
   // 3) Productos y clientes
-  const productos = [];
-  for (const p of PRODUCTOS_DEMO) productos.push(await db.producto.create({ data: p }));
-  const clientes = [];
-  for (const c of CLIENTES_DEMO) clientes.push(await db.cliente.create({ data: c }));
+  // 3) Productos y clientes
+  const productos = await Promise.all(
+    PRODUCTOS_DEMO.map((p) => db.producto.create({ data: p }))
+  );
+  const clientes = await Promise.all(
+    CLIENTES_DEMO.map((c) => db.cliente.create({ data: c }))
+  );
 
   // 4) Pedidos (los pagados o enviados de más de una semana ya tienen factura)
   const pedidos = generarPedidosDemo(ahora, clientes.length, productos.length);
