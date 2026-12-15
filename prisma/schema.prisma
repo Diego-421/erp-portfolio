@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Cliente {
+  id        Int      @id @default(autoincrement())
+  nombre    String
+  email     String   @unique
+  telefono  String?
+  empresa   String?
+  creadoEn  DateTime @default(now())
+  pedidos   Pedido[]
+}
+
+model Producto {
+  id          Int          @id @default(autoincrement())
+  nombre      String
+  sku         String       @unique
+  precio      Float
+  stock       Int          @default(0)
+  creadoEn    DateTime     @default(now())
+  items       PedidoItem[]
+}
+
+model Pedido {
+  id        Int          @id @default(autoincrement())
+  estado    String       @default("PENDIENTE") // PENDIENTE | PAGADO | ENVIADO | CANCELADO
+  creadoEn  DateTime     @default(now())
+  cliente   Cliente      @relation(fields: [clienteId], references: [id])
+  clienteId Int
+  items     PedidoItem[]
+  pagadoEn  DateTime? // cuándo se registró el pago (para los reportes de finanzas)
+  factura   Factura?
+  actualizadoEn DateTime @default(now()) @updatedAt
+}
+
+model PedidoItem {
+  id         Int      @id @default(autoincrement())
+  cantidad   Int
+  precio     Float
+  pedido     Pedido   @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  pedidoId   Int
+  producto   Producto @relation(fields: [productoId], references: [id])
+  productoId Int
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  email        String   @unique
+  passwordHash String
+  rol          String   @default("VENDEDOR") // ADMIN | VENDEDOR
+  activo       Boolean  @default(true)
+  creadoEn     DateTime @default(now())
+  sesionVersion Int      @default(0) // se incrementa para cerrar todas las sesiones de la persona
+}
+
+model Auditoria {
+  id            Int      @id @default(autoincrement())
+  creadoEn      DateTime @default(now())
+  usuarioId     Int?
+  usuarioNombre String   // se guarda el nombre tal como era en ese momento
+  accion        String   // CREAR | EDITAR | ELIMINAR | CAMBIAR_ESTADO | ...
+  entidad       String   // Cliente | Producto | Pedido | Usuario | Acceso
+  entidadId     Int?
+  detalle       String
+
+  @@index([creadoEn])
+  @@index([entidad, entidadId])
+}
+
+model Gasto {
+  id        Int      @id @default(autoincrement())
+  fecha     DateTime // fecha en que ocurrió el gasto (no la del registro)
+  concepto  String
+  categoria String   // INVENTARIO | ARRIENDO | NOMINA | SERVICIOS | MARKETING | TRANSPORTE | IMPUESTOS | OTROS
+  monto     Float
+  proveedor String?
+  notas     String?
+  creadoPor String   // nombre de quien lo registró
+  creadoEn  DateTime @default(now())
+
+  @@index([fecha])
+}
+
+model Factura {
+  id             Int       @id @default(autoincrement())
+  numero         Int       @unique // consecutivo: 1, 2, 3… (se muestra como F-000001)
+  fecha          DateTime  @default(now())
+  estado         String    @default("EMITIDA") // EMITIDA | ANULADA
+  subtotal       Float
+  ivaPorcentaje  Float
+  iva            Float
+  total          Float
+  // Datos del cliente tal como estaban al emitir: si el cliente cambia, la factura no
+  clienteNombre  String
+  clienteEmail   String
+  clienteEmpresa String?
+  pedido         Pedido    @relation(fields: [pedidoId], references: [id])
+  pedidoId       Int       @unique // un pedido tiene como máximo una factura
+  anuladaEn      DateTime?
+  creadoPor      String
+
+  @@index([fecha])
+}
+
+model IntentoLogin {
+  id       Int      @id @default(autoincrement())
+  clave    String   // "correo:x@y.co", "ip:1.2.3.4" o "clave:7" (cambio de contraseña)
+  creadoEn DateTime @default(now())
+
+  @@index([clave, creadoEn])
+}
