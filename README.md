@@ -1,7 +1,9 @@
 Sistema de gestión empresarial para pequeños negocios: clientes, inventario, pedidos, facturación interna y
 finanzas, con roles, auditoría y un panel de análisis.
 
-🔗 **Demo en vivo:** próximamente
+[![CI](https://github.com/Diego-421/erp-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Diego-421/erp-portfolio/actions/workflows/ci.yml)
+
+🔗 **Demo en vivo:** https://erp-portfolio-sigma.vercel.app/
 
 ![Panel de resumen](docs/capturas/resumen_modo_claro.png)
 
@@ -44,7 +46,8 @@ finanzas, con roles, auditoría y un panel de análisis.
 <img src="docs/capturas/movil.png" alt="Vista móvil" width="220" />
 
 
-##tecnologías
+## Tecnologías
+
 Next.js (App Router) · TypeScript · Tailwind CSS 4 · Prisma · PostgreSQL · Recharts · Vitest · Playwright
 
 ## Ejecutarlo en tu computador
