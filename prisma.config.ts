@@ -8,7 +8,7 @@ export default defineConfig({
     seed: "tsx prisma/demo.ts",
   },
   datasource: {
-    // El valor de respaldo coincide con docker-compose.yml, para que `prisma generate` funcione sin .env
-    url: process.env.DATABASE_URL ?? "postgresql://erp:erp@localhost:5432/erp",
+    // Para migrar se usa DIRECT_URL (conexión directa) si existe; la aplicación usa DATABASE_URL.
+    url: process.env.DIRECT_URL ?? process.env.DATABASE_URL ?? "postgresql://erp:erp@localhost:5432/erp",
   },
 });

@@ -8,6 +8,7 @@ const entorno = {
   SESSION_SECRET: "clave-de-pruebas-e2e-de-al-menos-32-caracteres-xyz",
   MOSTRAR_CUENTAS_DEMO: "false",
   NEXT_DIST_DIR: ".next-e2e",
+  MODO_DEMO: "false",
 };
 
 export default defineConfig({

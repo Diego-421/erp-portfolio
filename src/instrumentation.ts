@@ -1,6 +1,10 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
 
+  // Los servidores (como Vercel) trabajan en UTC, pero el negocio usa hora de Colombia para los
+  // límites de día y de mes. Se asigna sin condición porque muchos servidores ya traen TZ=UTC definida.
+  process.env.TZ = process.env.ZONA_HORARIA ?? "America/Bogota";
+
   const { validarEntorno } = await import("./lib/entorno");
   const { errores, avisos } = validarEntorno(process.env);
 

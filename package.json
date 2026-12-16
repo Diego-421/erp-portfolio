@@ -19,7 +19,8 @@
     "test:e2e:ui": "playwright test --ui",
     "db:demo": "tsx prisma/demo.ts",
     "db:up": "docker compose up -d",  
-    "db:down": "docker compose down"
+    "db:down": "docker compose down",
+    "vercel-build": "prisma migrate deploy && next build"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
