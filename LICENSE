@@ -1,0 +1,71 @@
+Copyright (c) 2026 [Diego Andrés Galeano Carvajal]. Todos los derechos reservados.
+Copyright (c) 2026 [Diego Andrés Galeano Carvajal]. All rights reserved.
+
+ERP Portfolio - https://github.com/Diego-421/erp-portfolio
+
+------------------------------------------------------------------
+ESPAÑOL
+------------------------------------------------------------------
+
+Este software y su código fuente se publican únicamente para que puedan ser
+revisados y evaluados (por ejemplo, por reclutadores, empleadores y posibles
+clientes). Publicarlos no cede ni licencia ningún derecho, salvo los permisos
+expresos de este documento.
+
+1. PERMISOS. Se permite, sin costo:
+   a) leer el código fuente;
+   b) probar la demostración en línea; y
+   c) ejecutar una copia local con el único fin de evaluar el proyecto.
+
+2. PROHIBICIONES. Sin autorización previa, escrita y firmada por el titular,
+   no se permite:
+   a) copiar o reutilizar el código, total o parcialmente, en otros proyectos;
+   b) modificarlo, adaptarlo o crear obras derivadas;
+   c) distribuirlo, publicarlo, sublicenciarlo, venderlo, alquilarlo o
+      transferirlo;
+   d) usarlo con fines comerciales o en producción, incluido ofrecerlo como
+      servicio a terceros;
+   e) presentarlo como obra propia o eliminar los avisos de autoría.
+
+3. TERCEROS. Las bibliotecas y fuentes de terceros que usa el proyecto (por
+   ejemplo React, Next.js, Prisma, Tailwind CSS, Recharts, Manrope y Fraunces)
+   conservan sus propias licencias; este documento no las modifica.
+
+4. LICENCIA COMERCIAL. Si deseas usar, adquirir o licenciar este software con
+   fines comerciales, escribe a: [diegodag421@gmail.com].
+
+5. SIN GARANTÍA. El software se entrega "tal cual", sin garantía de ningún
+   tipo. El titular no será responsable de daños derivados de su uso.
+
+------------------------------------------------------------------
+ENGLISH
+------------------------------------------------------------------
+
+This software and its source code are published solely so that they can be
+reviewed and evaluated (for example, by recruiters, employers and prospective
+clients). Publishing them does not grant or license any right, except the
+express permissions in this document.
+
+1. PERMISSIONS. The following is allowed, free of charge:
+   a) reading the source code;
+   b) trying the online demo; and
+   c) running a local copy for the sole purpose of evaluating the project.
+
+2. RESTRICTIONS. Without the prior, written and signed authorization of the
+   owner, you may not:
+   a) copy or reuse the code, in whole or in part, in other projects;
+   b) modify or adapt it, or create derivative works;
+   c) distribute, publish, sublicense, sell, rent or transfer it;
+   d) use it commercially or in production, including offering it as a
+      service to third parties;
+   e) present it as your own work or remove the authorship notices.
+
+3. THIRD PARTIES. The third-party libraries and fonts used by the project
+   (such as React, Next.js, Prisma, Tailwind CSS, Recharts, Manrope and
+   Fraunces) keep their own licenses; this document does not change them.
+
+4. COMMERCIAL LICENSE. To use, acquire or license this software commercially,
+   contact: [diegodag421@gmail.com].
+
+5. NO WARRANTY. The software is provided "as is", without warranty of any
+   kind. The owner shall not be liable for any damages arising from its use.

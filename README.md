@@ -375,6 +375,12 @@ Entra con `admin@erp.local` / `Admin1234` (administrador) o `vendedor@erp.local`
 - No hay **devoluciones ni notas crédito**.
 - La búsqueda ignora mayúsculas pero no tildes (se podría resolver con la extensión `unaccent` de PostgreSQL).
 
+## Licencia
+
+**Todos los derechos reservados © 2026 [Tu nombre].** El código se publica para que pueda ser revisado y evaluado
+(portafolio), no para reutilizarse: no se permite copiarlo, modificarlo, distribuirlo ni usarlo comercialmente sin
+autorización escrita. Para licenciarlo o adquirirlo, escríbeme a [tu-correo]. Detalles en [LICENSE](LICENSE).
+
 ## Autor
 
 **Diego** · [GitHub](https://github.com/Diego-421)
