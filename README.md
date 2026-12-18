@@ -16,6 +16,12 @@ finanzas, con roles, auditoría y un panel de análisis.
 Entra con el botón **«Usar cuenta demo»** del login (administrador o vendedor). Los datos son ficticios y se
 restablecen cada día.
 
+### Recorrido en video (2:19)
+
+https://github.com/user-attachments/assets/43d87517-0ba5-4a47-a4d8-9301eb1c0acf
+
+### Vista previa del panel
+
 ![Panel de resumen](docs/capturas/resumen_modo_claro.png)
 
 ## Contenido
