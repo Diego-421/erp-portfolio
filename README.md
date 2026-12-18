@@ -10,6 +10,7 @@ finanzas, con roles, auditoría y un panel de análisis.
 ![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-e2e-2EAD33?logo=playwright&logoColor=white)
+![Licencia](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-b91c1c)
 
 🔗 **Demo en vivo:** https://erp-portfolio-sigma.vercel.app/
 Entra con el botón **«Usar cuenta demo»** del login (administrador o vendedor). Los datos son ficticios y se
@@ -377,9 +378,9 @@ Entra con `admin@erp.local` / `Admin1234` (administrador) o `vendedor@erp.local`
 
 ## Licencia
 
-**Todos los derechos reservados © 2026 [Tu nombre].** El código se publica para que pueda ser revisado y evaluado
+**Todos los derechos reservados © 2026 [Diego Andrés Galeano Carvajal].** El código se publica para que pueda ser revisado y evaluado
 (portafolio), no para reutilizarse: no se permite copiarlo, modificarlo, distribuirlo ni usarlo comercialmente sin
-autorización escrita. Para licenciarlo o adquirirlo, escríbeme a [tu-correo]. Detalles en [LICENSE](LICENSE).
+autorización escrita. Para licenciarlo o adquirirlo, escríbeme a [diegodag421@gmail.com]. Detalles en [LICENSE](LICENSE).
 
 ## Autor
 
